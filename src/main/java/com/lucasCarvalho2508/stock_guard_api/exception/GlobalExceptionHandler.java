@@ -32,15 +32,15 @@ public class GlobalExceptionHandler {
         );
     }
 
-    @ExceptionHandler(ResourceNotFoundException.class)
+    @ExceptionHandler(RecursoNaoEncontradoException.class)
     public ResponseEntity<ErrorResponse> handleNotFound(
-            ResourceNotFoundException exception,
+            RecursoNaoEncontradoException exception,
             HttpServletRequest request
     ) {
         return buildResponse(HttpStatus.NOT_FOUND, exception.getMessage(), request, null);
     }
 
-    @ExceptionHandler({DuplicateSkuException.class, InsufficientStockException.class})
+    @ExceptionHandler({SkuDuplicadoException.class, EstoqueInsuficienteException.class})
     public ResponseEntity<ErrorResponse> handleConflict(
             RuntimeException exception,
             HttpServletRequest request

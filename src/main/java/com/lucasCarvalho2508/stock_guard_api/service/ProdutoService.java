@@ -3,8 +3,8 @@ package com.lucasCarvalho2508.stock_guard_api.service;
 import com.lucasCarvalho2508.stock_guard_api.dto.CriarProdutoRequest;
 import com.lucasCarvalho2508.stock_guard_api.dto.ProdutoResponse;
 import com.lucasCarvalho2508.stock_guard_api.dto.ReposicaoEstoqueRequest;
-import com.lucasCarvalho2508.stock_guard_api.exception.DuplicateSkuException;
-import com.lucasCarvalho2508.stock_guard_api.exception.ResourceNotFoundException;
+import com.lucasCarvalho2508.stock_guard_api.exception.SkuDuplicadoException;
+import com.lucasCarvalho2508.stock_guard_api.exception.RecursoNaoEncontradoException;
 import com.lucasCarvalho2508.stock_guard_api.model.entity.MovimentacaoEstoque;
 import com.lucasCarvalho2508.stock_guard_api.model.entity.Produto;
 import com.lucasCarvalho2508.stock_guard_api.model.enums.TipoMovimentacao;
@@ -19,12 +19,12 @@ import java.util.Locale;
 import java.util.UUID;
 
 @Service
-public class ProductService {
+public class ProdutoService {
 
     private final ProdutoRepository produtoRepository;
     private final MovimentacaoEstoqueRepository movimentacaoEstoqueRepository;
 
-    public ProductService(
+    public ProdutoService(
             ProdutoRepository produtoRepository,
             MovimentacaoEstoqueRepository movimentacaoEstoqueRepository
     ) {
@@ -36,7 +36,7 @@ public class ProductService {
     public ProdutoResponse createProduct(CriarProdutoRequest request) {
         String sku = request.sku().trim().toUpperCase(Locale.ROOT);
         if (produtoRepository.existsBySku(sku)) {
-            throw new DuplicateSkuException("Já existe um produto cadastrado com o SKU " + sku + ".");
+            throw new SkuDuplicadoException("Já existe um produto cadastrado com o SKU " + sku + ".");
         }
 
         Produto produto = new Produto();
@@ -78,7 +78,7 @@ public class ProductService {
 
     private Produto buscarProduto(UUID id) {
         return produtoRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Produto não encontrado: " + id));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Produto não encontrado: " + id));
     }
 
     private void registrarEntrada(Produto produto, int quantidade) {
