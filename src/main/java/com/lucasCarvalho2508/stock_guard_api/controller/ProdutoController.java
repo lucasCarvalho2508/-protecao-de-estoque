@@ -1,5 +1,6 @@
 package com.lucasCarvalho2508.stock_guard_api.controller;
 
+import org.springdoc.core.annotations.ParameterObject;
 import com.lucasCarvalho2508.stock_guard_api.dto.CriarProdutoRequest;
 import com.lucasCarvalho2508.stock_guard_api.dto.ProdutoResponse;
 import com.lucasCarvalho2508.stock_guard_api.dto.ReposicaoEstoqueRequest;
@@ -40,7 +41,7 @@ public class ProdutoController {
 
     @GetMapping
     public ResponseEntity<Page<ProdutoResponse>> listProducts(
-            @PageableDefault(size = 10, sort = "nome") Pageable pageable
+            @ParameterObject @PageableDefault(size = 10, sort = "nome") Pageable pageable
     ) {
         return ResponseEntity.ok(produtoService.listProducts(pageable));
     }

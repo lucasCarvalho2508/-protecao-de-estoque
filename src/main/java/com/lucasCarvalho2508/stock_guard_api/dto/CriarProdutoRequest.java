@@ -1,5 +1,6 @@
 package com.lucasCarvalho2508.stock_guard_api.dto;
 
+import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
@@ -18,6 +19,7 @@ public record CriarProdutoRequest(
 
         @NotNull
         @PositiveOrZero
+        @DecimalMax("99999999.99")
         BigDecimal price,
 
         @NotNull
